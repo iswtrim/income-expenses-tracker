@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <title>Деньги — личные финансы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main id="auth-screen" class="auth-screen">
+      <section class="auth-card">
+        <a class="brand" href="/" aria-label="Деньги — главная"><span class="brand-mark">д</span> деньги<span class="brand-period">.</span></a>
+        <span class="eyebrow">ЛИЧНЫЕ ФИНАНСЫ</span>
+        <h1>Ваши деньги.<br><span>Под контролем.</span></h1>
+        <p class="auth-copy">Войдите по логину или создайте новый профиль, чтобы начать вести счета.</p>
+        <form id="login-form" class="form-stack">
+          <label for="login-input">Ваш логин</label>
+          <input id="login-input" name="login" autocomplete="username" maxlength="127" placeholder="Например, valeria" required>
+          <button class="button button-primary button-wide" type="submit">Войти <span aria-hidden="true">→</span></button>
+          <button id="create-profile" class="button button-quiet button-wide" type="button">Создать новый профиль</button>
+        </form>
+        <p id="auth-error" class="form-message" role="status"></p>
+        <p class="auth-note">В этом проекте логин — единственный способ авторизации.</p>
+      </section>
+      <aside class="auth-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-card">
+          <span class="art-label">МОЙ БАЛАНС</span>
+          <strong>₽ 248 560<span>.00</span></strong>
+          <div class="art-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="art-foot"><span>Рост за месяц</span><b>↗ 12,8%</b></div>
+        </div>
+        <div class="art-sticker">спокойно,<br>всё учтено <span>✳</span></div>
+        <span class="art-caption">Маленькие шаги — большие цели.</span>
+      </aside>
+    </main>
+
+    <div id="app-shell" class="app-shell" hidden>
+      <aside class="sidebar">
+        <a class="brand" href="#" data-page="overview"><span class="brand-mark">д</span> деньги<span class="brand-period">.</span></a>
+        <div class="sidebar-caption">МЕНЮ</div>
+        <nav class="main-nav" aria-label="Главная навигация">
+          <button class="nav-link active" data-page="overview"><span class="nav-icon">◫</span> Обзор</button>
+          <button class="nav-link" data-page="wallets"><span class="nav-icon">▣</span> Мои счета</button>
+          <button class="nav-link" data-page="activity"><span class="nav-icon">↕</span> Операции</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="user-chip"><span id="user-avatar" class="avatar">Д</span><span class="user-details"><b id="user-name">Пользователь</b><small>Личный аккаунт</small></span></div>
+          <button id="logout-button" class="logout-button">↪ <span>Выйти</span></button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div><span class="eyebrow">ВАШИ ФИНАНСЫ</span><h1 id="page-title">Добрый день ✳</h1></div>
+          <button id="refresh-button" class="button button-outline"><span aria-hidden="true">↻</span> Обновить</button>
+        </header>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <section id="page-overview" class="page-section">
+          <div class="overview-grid">
+            <article class="balance-card">
+              <div class="balance-top"><span>ОБЩИЙ БАЛАНС</span><span class="balance-spark">↗</span></div>
+              <div id="total-balance" class="balance-amount">Загрузка…</div>
+              <div class="balance-bottom"><span>В рублях, по всем счетам</span><span id="wallet-count">0 счетов</span></div>
+              <div class="balance-decoration"></div>
+            </article>
+            <article class="tip-card"><span class="tip-icon">✳</span><span class="eyebrow">НЕБОЛЬШОЙ ШАГ</span><h2>Финансовая ясность начинается с одной записи.</h2><button class="text-button" data-page="activity">Добавить операцию <span>→</span></button></article>
+          </div>
+
+          <div class="section-heading"><div><span class="eyebrow">ВАШИ ДЕНЬГИ</span><h2>Счета</h2></div><button class="button button-outline" data-page="wallets">Все счета <span aria-hidden="true">→</span></button></div>
+          <div id="overview-wallets" class="wallet-grid"></div>
+
+          <div class="section-heading activity-heading"><div><span class="eyebrow">ПОСЛЕДНИЕ ИЗМЕНЕНИЯ</span><h2>Недавние операции</h2></div><button class="text-button" data-page="activity">Вся история <span>→</span></button></div>
+          <div id="overview-operations" class="operation-list"></div>
+        </section>
+
+        <section id="page-wallets" class="page-section" hidden>
+          <div class="section-heading page-heading"><div><span class="eyebrow">ВАШИ СЧЕТА</span><h2>Управляйте балансом</h2></div></div>
+          <div id="all-wallets" class="wallet-grid"></div>
+          <article class="form-card">
+            <div class="form-card-heading"><span class="form-icon">＋</span><div><h3>Новый счёт</h3><p>Создайте кошелёк для наличных, карты или накоплений.</p></div></div>
+            <form id="wallet-form" class="field-grid">
+              <div class="field"><label for="wallet-name">Название</label><input id="wallet-name" name="name" maxlength="127" placeholder="Например, Основная карта" required></div>
+              <div class="field"><label for="wallet-currency">Валюта</label><select id="wallet-currency" name="currency"><option value="rub">₽ Российский рубль</option><option value="usd">$ Доллар США</option><option value="eur">€ Евро</option></select></div>
+              <div class="field"><label for="wallet-balance">Начальный баланс</label><input id="wallet-balance" name="initial_balance" type="number" min="0" step="0.01" value="0" required></div>
+              <button class="button button-primary field-submit" type="submit">Создать счёт <span>→</span></button>
+            </form>
+          </article>
+        </section>
+
+        <section id="page-activity" class="page-section" hidden>
+          <div class="section-heading page-heading"><div><span class="eyebrow">ДВИЖЕНИЕ СРЕДСТВ</span><h2>Операции</h2></div></div>
+          <div class="forms-grid">
+            <article class="form-card">
+              <div class="form-card-heading"><span class="form-icon income-icon">↙</span><div><h3>Доход или расход</h3><p>Запишите пополнение или покупку.</p></div></div>
+              <form id="operation-form" class="form-stack">
+                <div class="field"><label for="operation-type">Тип операции</label><select id="operation-type" name="type"><option value="income">Доход</option><option value="expense">Расход</option></select></div>
+                <div class="field"><label for="operation-wallet">Счёт</label><select id="operation-wallet" name="wallet_name" required></select></div>
+                <div class="field"><label for="operation-amount">Сумма</label><input id="operation-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+                <div class="field"><label for="operation-description">Описание <span class="optional">(необязательно)</span></label><input id="operation-description" name="description" maxlength="255" placeholder="Например, продукты"></div>
+                <button class="button button-primary" type="submit">Сохранить операцию <span>→</span></button>
+              </form>
+            </article>
+            <article class="form-card">
+              <div class="form-card-heading"><span class="form-icon transfer-icon">⇄</span><div><h3>Перевод между счетами</h3><p>Сумма спишется с выбранного счёта.</p></div></div>
+              <form id="transfer-form" class="form-stack">
+                <div class="field"><label for="transfer-from">Откуда</label><select id="transfer-from" name="from_wallet_id" required></select></div>
+                <div class="field"><label for="transfer-to">Куда</label><select id="transfer-to" name="to_wallet_id" required></select></div>
+                <div class="field"><label for="transfer-amount">Сумма</label><input id="transfer-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+                <button class="button button-primary" type="submit">Перевести <span>→</span></button>
+              </form>
+            </article>
+          </div>
+          <div class="section-heading history-heading"><div><span class="eyebrow">ВСЕ ЗАПИСИ</span><h2>История</h2></div><select id="history-filter" class="filter-select" aria-label="Фильтр по счёту"><option value="">Все счета</option></select></div>
+          <div id="all-operations" class="operation-list"></div>
+        </section>
+        <footer class="footer">Сделано с заботой о ваших планах <span>✳</span></footer>
+      </main>
+    </div>
+  </body>
+</html>
