@@ -89,15 +89,27 @@ function walletCard(wallet) {
 }
 
 function fillWalletSelects() {
-  const options = wallets.map((wallet) =>
+  const operationOptions = wallets.map((wallet) =>
+    `<option value="${escapeHtml(wallet.name)}">${escapeHtml(wallet.name)} · ${escapeHtml(currencyNames[String(wallet.currency).toLowerCase()] || wallet.currency)}</option>`
+  ).join("");
+
+  const transferOptions = wallets.map((wallet) =>
     `<option value="${wallet.id}">${escapeHtml(wallet.name)} · ${escapeHtml(currencyNames[String(wallet.currency).toLowerCase()] || wallet.currency)}</option>`
   ).join("");
-  document.querySelector("#operation-wallet").innerHTML = options || '<option value="">Сначала создайте счёт</option>';
-  document.querySelector("#transfer-from").innerHTML = options || '<option value="">Нет доступных счетов</option>';
-  document.querySelector("#transfer-to").innerHTML = options || '<option value="">Нет доступных счетов</option>';
-  document.querySelector("#history-filter").innerHTML = '<option value="">Все счета</option>' + wallets.map((wallet) =>
-    `<option value="${wallet.id}">${escapeHtml(wallet.name)}</option>`
-  ).join("");
+
+  document.querySelector("#operation-wallet").innerHTML =
+    operationOptions || '<option value="">Сначала создайте счёт</option>';
+
+  document.querySelector("#transfer-from").innerHTML =
+    transferOptions || '<option value="">Нет доступных счетов</option>';
+
+  document.querySelector("#transfer-to").innerHTML =
+    transferOptions || '<option value="">Нет доступных счетов</option>';
+
+  document.querySelector("#history-filter").innerHTML =
+    '<option value="">Все счета</option>' + wallets.map((wallet) =>
+      `<option value="${wallet.id}">${escapeHtml(wallet.name)}</option>`
+    ).join("");
 }
 
 async function refreshData() {
