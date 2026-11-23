@@ -1,0 +1,32 @@
+# Python: служебные файлы
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Кэш и результаты тестирования
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+tests/
+
+# Git и PyCharm
+.git/
+.idea/
+.vscode/
+
+# Секреты и переменные окружения
+.env
+.env.*
+!.env.example
+
+# Временные файлы операционной системы
+.DS_Store
+Thumbs.db

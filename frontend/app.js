@@ -218,15 +218,23 @@ document.querySelectorAll("[data-page]").forEach((button) => {
 
 document.querySelector("#wallet-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget);
+
+  const form = event.currentTarget;
+  const data = new FormData(form);
+
   const payload = {
     name: String(data.get("name")).trim(),
     initial_balance: Number(data.get("initial_balance")),
     currency: data.get("currency"),
   };
+
   try {
-    await request("/wallets", { method: "POST", body: JSON.stringify(payload) });
-    event.currentTarget.reset();
+    await request("/wallets", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+
+    form.reset();
     showToast("Счёт создан");
     await refreshData();
   } catch (error) {
@@ -236,16 +244,25 @@ document.querySelector("#wallet-form").addEventListener("submit", async (event) 
 
 document.querySelector("#operation-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget);
+
+  const form = event.currentTarget;
+  const data = new FormData(form);
+
   const type = data.get("type");
+
   const payload = {
     wallet_name: data.get("wallet_name"),
     amount: Number(data.get("amount")),
     description: String(data.get("description") || "").trim() || null,
   };
+
   try {
-    await request(`/operations/${type}`, { method: "POST", body: JSON.stringify(payload) });
-    event.currentTarget.reset();
+    await request(`/operations/${type}`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+
+    form.reset();
     showToast(type === "income" ? "Доход записан" : "Расход записан");
     await refreshData();
   } catch (error) {
@@ -255,7 +272,10 @@ document.querySelector("#operation-form").addEventListener("submit", async (even
 
 document.querySelector("#transfer-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget);
+
+  const form = event.currentTarget;
+  const data = new FormData(form);
+
   try {
     await request("/operations/transfer", {
       method: "POST",
@@ -265,7 +285,8 @@ document.querySelector("#transfer-form").addEventListener("submit", async (event
         amount: Number(data.get("amount")),
       }),
     });
-    event.currentTarget.reset();
+
+    form.reset();
     showToast("Перевод выполнен");
     await refreshData();
   } catch (error) {
