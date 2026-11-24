@@ -1,4 +1,4 @@
-name: Run tests
+name: CI pipeline
 
 on:
   push:
@@ -10,6 +10,24 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Install Ruff
+        run: pip install ruff==0.17.6
+
+      - name: Run Ruff
+        run: ruff check --output-format=github app tests main.py
+
   tests:
     runs-on: ubuntu-latest
 
@@ -49,3 +67,14 @@ jobs:
 
       - name: Run pytest
         run: pytest -v
+
+  build:
+    runs-on: ubuntu-latest
+    needs: [lint, tests]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Build Docker image
+        run: docker build -t income-expenses-tracker:ci .
