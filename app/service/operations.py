@@ -6,9 +6,9 @@ from sqlalchemy.orm import Session
 
 from app.enum import OperationType
 from app.models import User
-from app.schemas import OperationRequest, OperationResponse
-from app.repository import wallets as wallets_repository
 from app.repository import operations as operations_repository
+from app.repository import wallets as wallets_repository
+from app.schemas import OperationRequest, OperationResponse
 from app.service.exchange_service import get_exchange_rate
 
 

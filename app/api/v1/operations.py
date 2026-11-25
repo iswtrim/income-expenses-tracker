@@ -3,7 +3,7 @@ from datetime import datetime
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
-from app.dependency import get_db, get_current_user
+from app.dependency import get_current_user, get_db
 from app.models import User
 from app.schemas import OperationRequest, OperationResponse, TransferCreateSchema
 from app.service import operations as operations_service

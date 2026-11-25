@@ -5,9 +5,10 @@ from sqlalchemy.orm import Session
 
 from app.enum import CurrencyEnum
 from app.models import User
-from app.schemas import CreateWalletRequest, WalletResponse, TotalBalance, WalletBalance
 from app.repository import wallets as wallets_repository
+from app.schemas import CreateWalletRequest, TotalBalance, WalletBalance, WalletResponse
 from app.service import exchange_service
+
 
 async def get_balance(db: Session, current_user: User, wallet_name: str | None = None) -> TotalBalance | WalletBalance:
     if wallet_name is None:

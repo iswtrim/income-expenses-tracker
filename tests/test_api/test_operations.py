@@ -55,12 +55,12 @@ def test_add_expense_success(db_session, client):
     data = response.json()
     assert data["wallet_id"] == wallet.id
     assert data["type"] == "expense"
-    assert Decimal(data["amount"]) == Decimal("50")
+    assert Decimal(data["amount"]) == Decimal(50)
     assert data["currency"] == "rub"
     assert data["category"] == "food"
 
     db_session.refresh(wallet)
-    assert wallet.balance == Decimal("150")
+    assert wallet.balance == Decimal(150)
 
 
 def test_add_income_success(db_session, client):
@@ -217,9 +217,9 @@ def test_transfer_between_wallets(db_session, client):
     data = response.json()
     assert data["wallet_id"] == target.id
     assert data["type"] == "transfer"
-    assert Decimal(data["amount"]) == Decimal("30")
+    assert Decimal(data["amount"]) == Decimal(30)
 
     db_session.refresh(source)
     db_session.refresh(target)
-    assert source.balance == Decimal("170")
-    assert target.balance == Decimal("80")
+    assert source.balance == Decimal(170)
+    assert target.balance == Decimal(80)

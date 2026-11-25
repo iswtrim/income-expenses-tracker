@@ -1,11 +1,11 @@
 import os
-from typing import Generator
+from collections.abc import Generator
 
 import pytest
 from dotenv import load_dotenv
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, Session
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.database import Base
 from app.dependency import get_db
@@ -24,7 +24,7 @@ TestSessionLocal = sessionmaker(
 )
 
 
-def get_test_db() -> Generator[Session, None, None]:
+def get_test_db() -> Generator[Session]:
     db = TestSessionLocal()
     try:
         yield db
@@ -46,7 +46,7 @@ def setup_db():
     Base.metadata.drop_all(bind=test_engine)
 
 @pytest.fixture()
-def db_session() -> Generator[Session, None, None]:
+def db_session() -> Generator[Session]:
     db = TestSessionLocal()
     try:
         yield db

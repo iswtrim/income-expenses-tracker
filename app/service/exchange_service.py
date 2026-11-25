@@ -1,11 +1,10 @@
 from decimal import Decimal
-from typing import Dict, Tuple
 
 import aiohttp
 
 from app.enum import CurrencyEnum
 
-FALLBACK_RATES: Dict[Tuple[CurrencyEnum, CurrencyEnum], Decimal] = {
+FALLBACK_RATES: dict[tuple[CurrencyEnum, CurrencyEnum], Decimal] = {
     (CurrencyEnum.USD, CurrencyEnum.RUB): Decimal(str(95.0)),
     (CurrencyEnum.USD, CurrencyEnum.EUR): Decimal(str(0.92)),
     (CurrencyEnum.EUR, CurrencyEnum.RUB): Decimal(str(103.26)),
@@ -19,17 +18,26 @@ async def get_exchange_rate(base: CurrencyEnum, target: CurrencyEnum) -> Decimal
     url = f'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/{base}.json'
 
     timeout = aiohttp.ClientTimeout(total=5)
+    fallback_rate = FALLBACK_RATES.get((base, target), Decimal(1))
 
     try:
-        async with aiohttp.ClientSession(timeout=timeout) as session:
-            async with session.get(url) as response:
-                response.raise_for_status()
-                data = await response.json()
-                base_map = data.get(base, {})
-                rate = base_map.get(target)
+        async with aiohttp.ClientSession(timeout=timeout) as session, session.get(url) as response:
+            response.raise_for_status()
+            data = await response.json()
 
-        if rate is not None and isinstance(rate, (int, float)):
-            return Decimal(str(rate))
+    except (aiohttp.ClientError, TimeoutError, ValueError):
+        return fallback_rate
 
-    except Exception:
-        return FALLBACK_RATES.get((base, target), Decimal(1))
+    if not isinstance(data, dict):
+        return fallback_rate
+
+    base_map = data.get(base, {})
+    if not isinstance(base_map, dict):
+        return fallback_rate
+
+    rate = base_map.get(target)
+
+    if isinstance(rate, (int, float)) and not isinstance(rate, bool):
+        return Decimal(str(rate))
+
+    return fallback_rate

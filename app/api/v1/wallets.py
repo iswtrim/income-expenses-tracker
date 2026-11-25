@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.dependency import get_db, get_current_user
+from app.dependency import get_current_user, get_db
 from app.models import User
 from app.schemas import CreateWalletRequest, WalletResponse
 from app.service import wallets as wallets_service
